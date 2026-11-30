@@ -1,0 +1,151 @@
+/* Medium */
+@font-face {
+    font-family: "CorporateLogo";
+    src: url("../fonts/Corporate-Logo-Medium-ver3.otf") format("opentype");
+    font-weight: 500;
+}
+
+/* Bold */
+@font-face {
+    font-family: "CorporateLogo";
+    src: url("../fonts/Corporate-Logo-Bold-ver3.otf") format("opentype");
+    font-weight: 700;
+}
+
+body {
+    font-family: "CorporateLogo", sans-serif;
+    font-weight: 700;
+}
+
+/* header */
+header {
+    width: 100%;
+    height: 80px;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+
+/* ロゴ */
+header h1 {
+    color: black;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    position: relative;
+    z-index: 13;
+}
+
+header > a {
+    text-decoration: none;
+}
+
+/* ハンバーガーボタン */
+.menu-btn {
+    width: 35px;
+    height: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px 0;
+    z-index: 12;
+}
+
+.menu-btn span {
+    width: 100%;
+    height: 2px;
+    background-color: black;
+}
+
+/* メニュー：通常は隠す */
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: white;
+
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0.4s;
+
+    z-index: 11;
+}
+
+nav.open {
+    transform: translateY(0);
+    visibility: visible;
+}
+
+nav ul {
+    height: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #888;
+}
+
+
+.top {
+    width: 100%;
+    height: 550px;
+    position: relative;
+    overflow: hidden;
+    background-color: #0bd;
+}
+
+.kvwrap {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.kv_l,
+.kv_r {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.kv_l img,
+.kv_r img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.kv_l {
+    display: none;
+}
+
+.kv_r {
+    display: block;
+}
+
+
