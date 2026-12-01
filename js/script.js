@@ -1,16 +1,20 @@
 
-$(function() {
+$(function () {
 
     // アルバム情報をメイン表示に反映する
     function changeAlbum(album) {
         const number = $(album).data("number");
         const title = $(album).data("title");
         const img = $(album).data("img");
+        const target = $(album).data("target");
 
         $("#main-album-number").text("ナユタン星人 " + number + " アルバム");
         $("#main-album-title").text(title);
         $("#main-album-img").attr("src", img);
         $("#main-album-img").attr("alt", title);
+
+        // メイン画像に、対応する詳細のクラス名を設定
+        $("#main-album-img").attr("data-target", target);
     }
 
     // アルバムを元の順番で取得
@@ -20,7 +24,7 @@ $(function() {
     changeAlbum(albumItems[0]);
 
     // スライダーが切り替わったとき
-    $(".album").on("afterChange", function(event, slick, currentSlide) {
+    $(".album").on("afterChange", function (event, slick, currentSlide) {
 
         // スライダーの1つ前のアルバムをメインにする
         const mainIndex = (currentSlide - 1 + albumItems.length) % albumItems.length;
@@ -43,7 +47,7 @@ $(function() {
     const menuBtn = document.querySelector("#menu-btn");
     const nav = document.querySelector("#nav");
 
-    menuBtn.addEventListener("click", function() {
+    menuBtn.addEventListener("click", function () {
         nav.classList.toggle("open");
     });
 
@@ -53,7 +57,7 @@ $(function() {
     const left = document.querySelector(".kv_l");
     const right = document.querySelector(".kv_r");
 
-    kv.addEventListener("mousemove", function(e) {
+    kv.addEventListener("mousemove", function (e) {
 
         const rect = kv.getBoundingClientRect();
         const mouseX = e.clientX - rect.left;
@@ -74,4 +78,31 @@ $(function() {
         kv.style.transform = `translate(${x}px, ${y}px)`;
     });
 
+
+    // メインアルバム画像をクリックしたとき
+    $("#main-album-img").on("click", function () {
+
+        const target = $(this).attr("data-target");
+        const $target = $(".detail ." + target);
+
+        if (!target || !$target.length) return;
+
+        const isOpen = $target.is(":visible");
+
+        // ほかのアルバム詳細を閉じる
+        $(".detail > div").not($target).stop(true, true).slideUp();
+
+        if (isOpen) {
+            // すでに開いていたら閉じる
+            $target.stop(true, true).slideUp(function () {
+                if ($(".detail > div:visible").length === 0) {
+                    $(".detail").removeClass("show");
+                }
+            });
+        } else {
+            // 選択したアルバムの詳細を開く
+            $(".detail").addClass("show");
+            $target.stop(true, true).slideDown();
+        }
+    });
 });
