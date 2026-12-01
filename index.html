@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ナユタン星からの通信</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/slick.css">
+    <link rel="stylesheet" href="css/slick-theme.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="js/slick.min.js"></script>
     <script src="js/script.js" defer></script>
 </head>
 
 <body>
     <header>
-        <a href="index.html">
-            <h1>NAYUTALIEN</h1>
-        </a>
+        <h1>NAYUTALIEN</h1>
 
         <button class="menu-btn" id="menu-btn">
             <span></span>
@@ -32,6 +36,13 @@
     </header>
 
     <section class="top">
+        <div class="kv-title">
+            <span>ナユタン星人</span>
+            <div class="kv-title-right">
+                <span>ファンメイド</span>
+                <span>ウェブサイト</span>
+            </div>
+        </div>
         <div class="kvwrap">
             <div class="kv_l">
                 <img src="img/medako4_l.png" alt="左向き">
@@ -42,6 +53,80 @@
             </div>
         </div>
     </section>
+
+    <!-- <section id="album">
+        <div class="album">
+            <div class="albums X">
+                <img src="./img/nx.png" alt="">
+                <p>1st Album</p>
+                <p>ナユタン星からの物体X</p>
+            </div>
+            <div class="albums Y">
+                <img src="./img/ny.png" alt="">
+                <p>2nd Album</p>
+                <p>ナユタン星からの物体Y</p>
+            </div>
+            <div class="albums Z">
+                <img src="./img/nz.png" alt="">
+                <p>3rd Album</p>
+                <p>ナユタン星からの物体Z</p>
+            </div>
+            <div class="albums N">
+                <img src="./img/nn.png" alt="">
+                <p>4th Album</p>
+                <p>ナユタン星からの物体N</p>
+            </div>
+            <div class="albums V">
+                <img src="./img/nv.png" alt="">
+                <p>5th Album</p>
+                <p>ナユタン星からの物体V</p>
+            </div>
+        </div>
+
+    </section> -->
+
+
+    <section id="album">
+        <div class="album-main">
+            <div class="album-main-cover">
+                <img id="main-album-img" src="img/nx.png" alt="ナユタン星からの物体X">
+            </div>
+
+            <div class="album-main-info">
+                <p id="main-album-number">ナユタン星人 1th アルバム</p>
+                <h2 id="main-album-title">ナユタン星からの物体X</h2>
+                <p id="main-album-date">Release Information</p>
+                <a href="#" id="main-album-link">詳しく見る</a>
+            </div>
+        </div>
+
+        <div class="album-slider-wrap">
+            <div class="album">
+                <div class="albums" data-number="1st" data-title="ナユタン星からの物体X" data-img="img/nx.jpg">
+                    <img src="img/nx.jpg" alt="ナユタン星からの物体X">
+                </div>
+
+                <div class="albums" data-number="2nd" data-title="ナユタン星からの物体Y" data-img="img/ny.jpg">
+                    <img src="img/ny.jpg" alt="ナユタン星からの物体Y">
+                </div>
+
+                <div class="albums" data-number="3rd" data-title="ナユタン星からの物体Z" data-img="img/nz.jpg">
+                    <img src="img/nz.jpg" alt="ナユタン星からの物体Z">
+                </div>
+
+                <div class="albums" data-number="4th" data-title="ナユタン星からの物体N" data-img="img/nn.png">
+                    <img src="img/nn.png" alt="ナユタン星からの物体N">
+                </div>
+
+                <div class="albums" data-number="5th" data-title="ナユタン星からの物体V" data-img="img/nv.jpg">
+                    <img src="img/nv.jpg" alt="ナユタン星からの物体V">
+                </div>
+            </div>
+
+            <div class="album-other">OTHER</div>
+        </div>
+    </section>
+
 </body>
 
 </html>

@@ -12,7 +12,14 @@
     font-weight: 700;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
     font-family: "CorporateLogo", sans-serif;
     font-weight: 700;
 }
@@ -21,20 +28,22 @@ body {
 header {
     width: 100%;
     height: 80px;
-    background-color: white;
+    background-color: transparent;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 40px;
     box-sizing: border-box;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     z-index: 10;
 }
 
 /* ロゴ */
 header h1 {
-    color: black;
-    font-size: 24px;
+    color: #555;
+    font-size: 40px;
     font-weight: 700;
     margin: 0;
     position: relative;
@@ -62,7 +71,7 @@ header > a {
 .menu-btn span {
     width: 100%;
     height: 2px;
-    background-color: black;
+    background-color: #555;
 }
 
 /* メニュー：通常は隠す */
@@ -113,16 +122,44 @@ nav a.active {
 
 .top {
     width: 100%;
-    height: 550px;
+    height: 100vh;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     background-color: #0bd;
+}
+
+.kv-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #555;
+    font-size: 150px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kv-title-right {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.kv-title-right span {
+    font-size: 70px;
 }
 
 .kvwrap {
     width: 100%;
     height: 100%;
-    position: relative;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
 }
 
 .kv_l,
@@ -131,6 +168,7 @@ nav a.active {
     width: 100%;
     height: 100%;
     transition: transform 0.2s;
+    z-index: 2;
 }
 
 .kv_l img,
@@ -138,6 +176,7 @@ nav a.active {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    z-index: 6;
 }
 
 .kv_l {
@@ -148,4 +187,154 @@ nav a.active {
     display: block;
 }
 
+/* #album {
+    margin-top: 30px;
+}
 
+.album {
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+.albums img {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.albums p {
+    color: #555;
+    font-family: "CorporateLogo", serif;
+    text-align: center;
+    font-weight: 500;
+}
+
+.albums img:hover {
+    transition: all 2s;
+    transform: scale(1.2);
+} */
+
+
+/* アルバム全体 */
+#album {
+    width: 100%;
+    min-height: 760px;
+    position: relative;
+    padding-top: 36px;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+/* メインアルバム表示 */
+.album-main {
+    width: 86%;
+    height: 500px;
+    margin: 0 auto;
+    display: flex;
+    background-color: #fff;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* 左側のジャケット */
+.album-main-cover {
+    flex: 0 0 40%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    overflow: hidden;
+}
+
+.album-main-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 右側のアルバム情報 */
+.album-main-info {
+    flex: 1;
+    padding: 70px 60px;
+    box-sizing: border-box;
+    color: #505050;
+}
+
+.album-main-info p {
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+
+.album-main-info h2 {
+    font-size: 42px;
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+
+#main-album-date {
+    color: #ff80b4;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+#main-album-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 18px 50px;
+    border-radius: 40px;
+    background-color: #505050;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* 下部のアルバムスライダー */
+.album-slider-wrap {
+    position: absolute;
+    z-index: 5;
+    right: 0;
+    bottom: 150px;
+    width: 55%;
+    height: 200px;
+    padding: 20px 20px 20px 45px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    background-color: #444;
+}
+
+/* Slickのスライダー */
+.album {
+    width: 100%;
+    min-width: 0;
+}
+
+.albums {
+    padding: 0 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.albums img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* OTHER */
+.album-other {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eee;
+    color: #aaa;
+    font-size: 25px;
+    font-weight: 700;
+}
